@@ -1,0 +1,11 @@
+{
+  "info": {"name": "Fuel route planner", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "host", "value": "http://127.0.0.1:8000"}],
+  "item": [
+    {"name": "Coast to coast", "request": {"method": "GET", "url": "{{host}}/api/route/?start=New York, NY&finish=Los Angeles, CA"}},
+    {"name": "Chicago to Dallas", "request": {"method": "GET", "url": "{{host}}/api/route/?start=Chicago, IL&finish=Dallas, TX"}},
+    {"name": "Cheapest at any number of stops", "request": {"method": "GET", "url": "{{host}}/api/route/?start=New York, NY&finish=Los Angeles, CA&stop_penalty=0"}},
+    {"name": "Leaving with a full tank", "request": {"method": "GET", "url": "{{host}}/api/route/?start=Chicago, IL&finish=Dallas, TX&fuel_at_start=500"}},
+    {"name": "Error: outside the USA", "request": {"method": "GET", "url": "{{host}}/api/route/?start=Toronto, ON&finish=Dallas, TX"}}
+  ]
+}

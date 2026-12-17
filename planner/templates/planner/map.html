@@ -1,0 +1,44 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel route planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="{% static 'planner/overpass.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="{% static 'planner/map.css' %}">
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <form id="trip" class="sign" data-route-url="{% url 'route' %}" data-places-url="{% url 'places' %}">
+        <h1>Fuel route planner</h1>
+        <label for="start">From</label>
+        <input id="start" name="start" list="places" placeholder="Chicago, IL" autocomplete="off" required>
+        <label for="finish">To</label>
+        <input id="finish" name="finish" list="places" placeholder="Dallas, TX" autocomplete="off" required>
+        <datalist id="places"></datalist>
+        <button>Plan fuel stops</button>
+      </form>
+
+      <p id="message" role="status">Enter two places in the USA to see the route, where to fuel and what it costs.</p>
+
+      <div id="result" hidden>
+        <p class="total"><strong id="cost"></strong> <span>on fuel</span></p>
+        <p id="facts"></p>
+        <ol id="stops"></ol>
+        <p id="notes"></p>
+      </div>
+    </section>
+
+    <div id="map" aria-label="Map of the route"></div>
+
+    <section id="profile" hidden>
+      <div id="chart"></div>
+      <div id="tip" hidden></div>
+    </section>
+  </main>
+  <script type="module" src="{% static 'planner/map.js' %}"></script>
+</body>
+</html>
